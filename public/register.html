@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscription â€“ FaceLike</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand"><span class="mark">FL</span>FaceLike</div>
+      <p class="auth-tagline">Creez votre compte en quelques secondes.</p>
+
+      <div id="form-error" class="form-error"></div>
+
+      <form id="register-form">
+        <div class="field">
+          <label for="register-fullname">Nom complet</label>
+          <input type="text" id="register-fullname" required minlength="2" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="register-email">Adresse email</label>
+          <input type="email" id="register-email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="register-password">Mot de passe</label>
+          <input type="password" id="register-password" required minlength="6" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="register-confirm">Confirmer le mot de passe</label>
+          <input type="password" id="register-confirm" required minlength="6" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn btn-coral btn-block">Creer mon compte</button>
+      </form>
+
+      <div class="auth-switch">Deja inscrit ? <a href="/login.html">Se connecter</a></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
+

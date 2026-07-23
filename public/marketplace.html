@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketplace – FaceLike</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="/index.html" class="brand"><span class="mark">FL</span>FaceLike</a>
+  <div class="topbar-search"><input id="market-search" type="search" placeholder="Rechercher un article..."></div>
+  <div class="topbar-icons">
+    <a href="/index.html" class="icon-btn nav-icon" title="Accueil">⌂</a>
+    <a href="/live.html" class="btn btn-coral btn-sm">Live</a>
+    <a href="/profile.html" class="icon-btn avatar-btn" aria-label="Mon profil">
+      <img class="js-current-avatar" src="/images/default-avatar.png" alt="Mon profil">
+    </a>
+  </div>
+</header>
+<main class="feature-shell">
+  <section class="feature-hero"><div><span class="eyebrow">ACHETER ET VENDRE</span><h1>Marketplace</h1><p>Les objets, services et bonnes affaires de votre communauté.</p></div><button class="btn btn-coral" id="open-listing">+ Publier une annonce</button></section>
+  <section class="market-toolbar">
+    <strong id="listing-count">0 annonces</strong>
+    <select id="market-category" aria-label="Filtrer les categories">
+      <option value="all">Toutes les catégories</option>
+      <option>Mode</option>
+      <option>Maison</option>
+      <option>Électronique</option>
+      <option>Services</option>
+      <option>Autre</option>
+    </select>
+  </section>
+  <section class="market-grid" id="market-listings"></section>
+</main>
+<div class="modal-backdrop" id="listing-modal"><form class="feature-modal" id="listing-form" enctype="multipart/form-data"><button type="button" class="modal-close" id="close-listing">×</button><h2>Nouvelle annonce</h2><div class="field"><label for="listing-title">Titre</label><input id="listing-title" name="title" required maxlength="80"></div><div class="field"><label for="listing-price">Prix</label><input id="listing-price" name="price" type="number" min="0" step="0.01" required></div><div class="field"><label for="listing-category">Catégorie</label><select id="listing-category" name="category" required><option>Mode</option><option>Maison</option><option>Électronique</option><option>Services</option><option>Autre</option></select></div><div class="field"><label for="listing-description">Description</label><textarea id="listing-description" name="description" rows="4" maxlength="500"></textarea></div><div class="field"><label for="listing-image">Photo</label><input id="listing-image" name="image" type="file" accept="image/*"></div><button class="btn btn-coral btn-block" type="submit">Mettre en ligne</button></form></div>
+<script src="/js/api.js"></script><script src="/js/main.js"></script><script src="/js/marketplace.js"></script>
+</body>
+</html>

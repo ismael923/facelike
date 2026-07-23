@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live – FaceLike</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar"><a href="/index.html" class="brand"><span class="mark">FL</span>FaceLike</a><div class="topbar-icons"><a href="/marketplace.html" class="btn btn-ghost btn-sm">Marketplace</a><a href="/index.html" class="icon-btn nav-icon" title="Accueil">⌂</a><a href="/profile.html" class="icon-btn avatar-btn" title="Mon profil" aria-label="Mon profil"><img class="js-current-avatar" src="/images/default-avatar.png" alt=""></a></div></header>
+<main class="feature-shell live-shell"><section class="feature-hero"><div><span class="eyebrow">EN DIRECT</span><h1>Live FaceLike</h1><p>Préparez votre caméra, lancez une session et échangez avec votre communauté.</p></div><span class="live-status" id="live-status">Hors ligne</span></section><section class="live-layout"><div class="live-stage"><video id="live-video" autoplay muted></video><video id="remote-video" autoplay hidden></video><div class="live-placeholder" id="live-placeholder">Aucun live en cours</div><div class="live-overlay"><span id="live-title-display">Ma session Live</span><span class="viewer-count" id="viewer-count">● 0 spectateur</span></div></div><aside class="live-controls"><div class="field"><label for="live-title">Titre du live</label><input id="live-title" value="Ma session Live" maxlength="80"></div><button class="btn btn-coral btn-block" id="camera-btn">Autoriser caméra et micro</button><div class="live-device-status" id="device-status" role="status">Caméra et micro non autorisés</div><div class="live-device-actions"><button class="btn btn-ghost btn-block" id="camera-toggle-btn" disabled>Caméra active</button><button class="btn btn-ghost btn-block" id="micro-toggle-btn" disabled>Micro actif</button></div><button class="btn btn-ghost btn-block" id="start-live-btn" disabled>Lancer le live</button><div class="live-chat"><h3>Discussion</h3><div id="live-chat-list" class="live-chat-list"></div><form id="live-chat-form"><input id="live-chat-input" placeholder="Écrire un message..." maxlength="300"><button class="btn btn-sm" type="submit">Envoyer</button></form></div></aside></section></main>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script><script src="/js/api.js"></script><script src="/js/main.js"></script><script src="/js/live.js"></script>
+</body>
+</html>

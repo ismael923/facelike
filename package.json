@@ -1,0 +1,32 @@
+﻿{
+    "name":  "facelike",
+    "version":  "1.0.0",
+    "description":  "FaceLike - Reseau social web dynamique (JavaScript, Node.js, Express, MySQL, Socket.IO)",
+    "main":  "app.js",
+    "scripts":  {
+                    "start":  "node app.js",
+                    "dev":  "nodemon app.js",
+                    "initdb":  "node database/init.js",
+                    "migrate":  "node database/migrate_v2.js",
+                    "migrate3":  "node database/migrate_v3.js",
+                    "migrate4":  "node database/migrate_v4.js",
+                    "migrate-all":  "npm run migrate && npm run migrate3 && npm run migrate4",
+                    "seed": "node database/seed.js",
+                    "test":  "node tests/auth.test.js"
+                },
+    "dependencies":  {
+                         "bcrypt":  "^5.1.1",
+                         "dotenv":  "^16.4.5",
+                         "express":  "^4.19.2",
+                         "express-session":  "^1.18.0",
+                         "multer":  "^2.0.0",
+                         "mysql2":  "^3.10.0",
+                         "socket.io":  "^4.7.5"
+                     },
+    "devDependencies":  {
+                            "nodemon":  "^3.1.0"
+                        },
+    "engines":  {
+                    "node":  "\u003e=18"
+                }
+}

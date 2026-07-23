@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Groupes d'amis – FaceLike</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="/index.html" class="brand"><span class="mark">FL</span>FaceLike</a>
+    <div class="topbar-search">
+      <span class="topbar-search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+      <input type="text" id="topbar-search-input" placeholder="Rechercher des personnes ou publications...">
+      <div class="topbar-search-results" id="topbar-search-results"></div>
+    </div>
+    <div class="topbar-icons">
+      <a href="/index.html" class="icon-btn nav-icon" title="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 10v10a1 1 0 0 0 1 1h3v-6h6v6h3a1 1 0 0 0 1-1V10"/></svg></a>
+      <a href="/messages.html" class="icon-btn nav-icon" title="Messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+      <div class="dropdown-wrap">
+          <button class="icon-btn" id="notif-btn" title="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="badge hidden" id="notif-badge"></span>
+        </button>
+        <div class="dropdown-panel" id="notif-panel">
+          <div class="utility-bar">
+            <h3>Notifications</h3>
+            <button id="notif-mark-all">Tout marquer lu</button>
+          </div>
+          <div id="notif-list"></div>
+        </div>
+      </div>
+      <a href="/profile.html" class="icon-btn avatar-btn nav-icon" title="Mon profil">
+        <img class="js-current-avatar" src="/images/default-avatar.png" alt="">
+      </a>
+    </div>
+  </header>
+
+  <div class="groups-shell">
+    <div class="groups-list-col">
+      <div class="groups-list-head">
+        <h3>Mes groupes</h3>
+        <button class="btn btn-coral btn-sm" id="new-group-btn">+ Nouveau</button>
+      </div>
+      <div id="groups-list"></div>
+    </div>
+
+    <div class="groups-detail-col" id="groups-detail">
+      <div class="empty-state">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        Selectionnez un groupe ou creez-en un nouveau pour organiser vos amis.
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale : creer un groupe -->
+  <div id="new-group-modal" class="modal-backdrop">
+    <div class="feature-modal">
+      <h3>Nouveau groupe</h3>
+      <form id="new-group-form">
+        <div class="field">
+          <label for="new-group-name">Nom du groupe</label>
+          <input type="text" id="new-group-name" placeholder="Ex : Amis proches, Famille..." required minlength="2" maxlength="60">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost btn-block" id="new-group-cancel">Annuler</button>
+          <button type="submit" class="btn btn-coral btn-block">Creer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/groups.js"></script>
+</body>
+</html>

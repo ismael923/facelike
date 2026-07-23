@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FaceLike</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="/index.html" class="brand"><span class="mark">FL</span>FaceLike</a>
+
+    <div class="topbar-search">
+      <span class="topbar-search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+      <input type="text" id="topbar-search-input" placeholder="Rechercher des personnes ou publications...">
+      <div class="topbar-search-results" id="topbar-search-results"></div>
+    </div>
+
+    <div class="topbar-icons">
+      <a href="/index.html" class="icon-btn nav-icon" title="Accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 10v10a1 1 0 0 0 1 1h3v-6h6v6h3a1 1 0 0 0 1-1V10"/></svg></a>
+      <a href="/messages.html" class="icon-btn nav-icon" title="Messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+
+      <div class="dropdown-wrap">
+        <button class="icon-btn" id="notif-btn" title="Notifications" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="badge hidden" id="notif-badge"></span>
+        </button>
+        <div class="dropdown-panel" id="notif-panel">
+          <div class="utility-bar">
+            <h3>Notifications</h3>
+            <button id="notif-mark-all" title="Tout marquer lu">Tout marquer lu</button>
+          </div>
+          <div id="notif-list"></div>
+        </div>
+      </div>
+
+      <a href="/profile.html" class="icon-btn avatar-btn nav-icon" title="Mon profil">
+        <img class="js-current-avatar" src="/images/default-avatar.png" alt="">
+      </a>
+    </div>
+  </header>
+
+  <div class="app-shell active">
+    <aside class="sidebar">
+      <div class="side-card side-card--no-top">
+        <h3>Demandes d'amis</h3>
+        <div id="pending-requests-widget"><p class="text-muted-sm">Chargement...</p></div>
+      </div>
+
+      <div class="side-card">
+        <h3>Suggestions</h3>
+        <div id="friend-suggestions-widget"><p class="text-muted-sm">Chargement...</p></div>
+      </div>
+    </aside>
+
+    <main class="feed-col">
+      <div class="composer">
+        <div class="composer-top">
+          <img class="avatar-sm js-current-avatar-composer" src="/images/default-avatar.png" alt="">
+          <textarea id="composer-textarea" placeholder="Quoi de neuf ?" maxlength="2000"></textarea>
+        </div>
+        <div class="composer-preview" id="composer-preview">
+          <img id="composer-preview-img" alt="apercu">
+          <button type="button" class="remove-preview" id="composer-remove-image" title="Supprimer l'image" aria-label="Supprimer l'image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+        <div class="composer-actions">
+          <label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Ajouter une photo
+            <input type="file" id="composer-image-input" accept="image/*" class="hidden">
+          </label>
+          <button type="button" class="composer-comment-btn" id="composer-comment-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Commenter
+          </button>
+          <button class="btn btn-coral" id="composer-submit">Publier</button>
+        </div>
+      </div>
+
+      <div id="feed-container"></div>
+
+      <button class="btn btn-ghost btn-block hidden" id="load-more-btn">Charger plus</button>
+    </main>
+
+    <aside class="aside-panel">
+      <div class="side-card">
+        <h3>Tendances</h3>
+        <div id="trending-widget"><p class="text-muted-sm">Chargement...</p></div>
+      </div>
+
+      <div class="side-card">
+        <h3>Amis en ligne</h3>
+        <div id="online-friends-widget"><p class="text-muted-sm">Aucun ami en ligne pour le moment.</p></div>
+      </div>
+
+      <div class="side-card">
+        <h3>A propos de FaceLike</h3>
+        <p class="muted-paragraph">
+          Publiez, commentez, aimez et discutez en temps reel avec vos amis. FaceLike est votre reseau social simple et rapide.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <div id="share-modal" class="modal-backdrop">
+    <div class="feature-modal share-modal-content" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+      <button type="button" class="modal-close" id="share-close" aria-label="Fermer la fenêtre de partage">×</button>
+      <h2 id="share-modal-title">Partager la publication</h2>
+      <p id="share-modal-message" class="muted-paragraph">Choisissez un ami pour partager le lien.</p>
+      <div id="share-friends-list" class="share-friends-grid"></div>
+      <div class="modal-actions share-modal-actions">
+        <button type="button" class="btn btn-ghost" id="share-copy-link">Copier le lien</button>
+        <button type="button" class="btn btn-coral" id="share-close-bottom">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/feed.js"></script>
+</body>
+</html>
